@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="800" height="260" role="img" aria-label="Player status card with animated stat bars">
+  <title>Player Status</title>
+  <defs>
+    <filter id="g" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="bar1" x1="0" x2="1"><stop offset="0" stop-color="#00F0FF"/><stop offset="1" stop-color="#9D4EDD"/></linearGradient>
+    <linearGradient id="bar2" x1="0" x2="1"><stop offset="0" stop-color="#FF2E97"/><stop offset="1" stop-color="#FFE45E"/></linearGradient>
+    <linearGradient id="bar3" x1="0" x2="1"><stop offset="0" stop-color="#5CFFB1"/><stop offset="1" stop-color="#00F0FF"/></linearGradient>
+    <linearGradient id="bar4" x1="0" x2="1"><stop offset="0" stop-color="#9D4EDD"/><stop offset="1" stop-color="#FF2E97"/></linearGradient>
+    <g id="neko" shape-rendering="crispEdges">
+      <path fill="#C77DFF" d="M1 0h1v1h-1zM10 0h1v1h-1zM1 1h1v1h-1zM10 1h1v1h-1zM1 2h10v1h-10zM0 3h12v1h-12zM0 4h2v1h-2zM4 4h4v1h-4zM10 4h2v1h-2zM0 5h2v1h-2zM4 5h4v1h-4zM10 5h2v1h-2zM0 6h5v1h-5zM7 6h5v1h-5zM0 7h12v1h-12zM1 8h10v1h-10zM2 9h8v1h-8z"/>
+      <path fill="#FF2E97" d="M2 1h1v1h-1zM9 1h1v1h-1zM5 6h2v1h-2z"/>
+      <path fill="#00F0FF" d="M2 4h2v2h-2zM8 4h2v2h-2z"/>
+    </g>
+  </defs>
+  <style>
+    .m { font-family: 'Courier New', ui-monospace, monospace; font-weight: 700; }
+    .lbl { font-size: 16px; fill: #E9D8FF; letter-spacing: 2px; }
+    .val { font-size: 16px; fill: #FFE45E; }
+    .ttl { font-size: 20px; fill: #00F0FF; letter-spacing: 4px; }
+    .bd { animation: bd 4s ease-in-out infinite; }
+    @keyframes bd { 0%,100% { stroke: #00F0FF; } 50% { stroke: #FF2E97; } }
+    .fill { transform-box: fill-box; transform-origin: left center; animation: grow 2.2s cubic-bezier(.2,.8,.2,1) both, glint 4s ease-in-out 2.2s infinite; }
+    .d2 { animation-delay: .25s, 2.45s; } .d3 { animation-delay: .5s, 2.7s; } .d4 { animation-delay: .75s, 2.95s; }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes glint { 0%,100% { opacity: 1; } 50% { opacity: .75; } }
+    .bob { animation: bob 2.4s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .blink { animation: bl 1s steps(1) infinite; }
+    @keyframes bl { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <rect x="3" y="3" width="794" height="254" rx="14" fill="#0B0614" stroke="#00F0FF" stroke-width="3" class="bd" filter="url(#g)"/>
+  <text x="30" y="40" class="m ttl">PLAYER 1 · STATUS</text>
+  <text x="640" y="40" class="m lbl blink" fill="#FF2E97" style="fill:#FF2E97">● ONLINE</text>
+
+  <!-- bars: track x=190 width=420; edit the ratio (width) + label to your skills -->
+  <g class="m">
+    <text x="30" y="90" class="lbl">FRONTEND</text>
+    <rect x="190" y="74" width="420" height="20" rx="4" fill="#1A0B2E" stroke="#3B1F66"/>
+    <rect class="fill" x="190" y="74" width="378" height="20" rx="4" fill="url(#bar1)" filter="url(#g)"/>
+    <text x="630" y="90" class="val">90%</text>
+
+    <text x="30" y="130" class="lbl">BACKEND</text>
+    <rect x="190" y="114" width="420" height="20" rx="4" fill="#1A0B2E" stroke="#3B1F66"/>
+    <rect class="fill d2" x="190" y="114" width="332" height="20" rx="4" fill="url(#bar2)" filter="url(#g)"/>
+    <text x="630" y="130" class="val">79%</text>
+
+    <text x="30" y="170" class="lbl">DEVOPS</text>
+    <rect x="190" y="154" width="420" height="20" rx="4" fill="#1A0B2E" stroke="#3B1F66"/>
+    <rect class="fill d3" x="190" y="154" width="273" height="20" rx="4" fill="url(#bar3)" filter="url(#g)"/>
+    <text x="630" y="170" class="val">65%</text>
+
+    <text x="30" y="210" class="lbl">COFFEE</text>
+    <rect x="190" y="194" width="420" height="20" rx="4" fill="#1A0B2E" stroke="#3B1F66"/>
+    <rect class="fill d4" x="190" y="194" width="420" height="20" rx="4" fill="url(#bar4)" filter="url(#g)"/>
+    <text x="630" y="210" class="val">MAX</text>
+  </g>
+
+  <g transform="translate(715,150)"><g class="bob"><use href="#neko" transform="scale(5)"/></g></g>
+</svg>

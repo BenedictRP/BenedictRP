@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 90" width="800" height="90" role="img" aria-label="Typing terminal: Full-stack developer, Open-source tinkerer, Anime and retro-game enjoyer, Always learning always shipping">
+  <title>Typing terminal</title>
+  <defs>
+    <filter id="g" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="c0"><rect class="w0" x="64" y="20" width="0" height="50"/></clipPath>
+    <clipPath id="c1"><rect class="w1" x="64" y="20" width="0" height="50"/></clipPath>
+    <clipPath id="c2"><rect class="w2" x="64" y="20" width="0" height="50"/></clipPath>
+    <clipPath id="c3"><rect class="w3" x="64" y="20" width="0" height="50"/></clipPath>
+  </defs>
+  <style>
+    .t { font-family: 'Courier New', ui-monospace, monospace; font-size: 24px; font-weight: 700; }
+    .bd { animation: bd 4s ease-in-out infinite; }
+    @keyframes bd { 0%,100% { stroke: #00F0FF; } 50% { stroke: #FF2E97; } }
+    .blink { animation: bl 1s steps(1) infinite; }
+    @keyframes bl { 50% { opacity: 0; } }
+
+    /* one 16s cycle, 4s per line: type (steps) -> hold -> clear */
+    .w0 { animation: a0 16s infinite; }
+    .w1 { animation: a1 16s infinite; }
+    .w2 { animation: a2 16s infinite; }
+    .w3 { animation: a3 16s infinite; }
+    @keyframes a0 { 0% { width: 0; animation-timing-function: steps(20,end); } 10% { width: 288px; } 24.9% { width: 288px; } 25%,100% { width: 0; } }
+    @keyframes a1 { 0%,25% { width: 0; animation-timing-function: steps(20,end); } 35% { width: 288px; } 49.9% { width: 288px; } 50%,100% { width: 0; } }
+    @keyframes a2 { 0%,50% { width: 0; animation-timing-function: steps(26,end); } 60% { width: 375px; } 74.9% { width: 375px; } 75%,100% { width: 0; } }
+    @keyframes a3 { 0%,75% { width: 0; animation-timing-function: steps(32,end); } 85% { width: 461px; } 99.9% { width: 461px; } 100% { width: 0; } }
+
+    /* cursor follows the typed edge */
+    .k0 { animation: m0 16s infinite; }
+    .k1 { animation: m1 16s infinite; }
+    .k2 { animation: m2 16s infinite; }
+    .k3 { animation: m3 16s infinite; }
+    @keyframes m0 { 0% { opacity: 1; transform: translateX(0); animation-timing-function: steps(20,end); } 10% { transform: translateX(288px); } 24.9% { opacity: 1; transform: translateX(288px); } 25%,100% { opacity: 0; transform: translateX(0); } }
+    @keyframes m1 { 0%,25% { opacity: 0; transform: translateX(0); } 25.1% { opacity: 1; animation-timing-function: steps(20,end); } 35% { transform: translateX(288px); } 49.9% { opacity: 1; transform: translateX(288px); } 50%,100% { opacity: 0; transform: translateX(0); } }
+    @keyframes m2 { 0%,50% { opacity: 0; transform: translateX(0); } 50.1% { opacity: 1; animation-timing-function: steps(26,end); } 60% { transform: translateX(375px); } 74.9% { opacity: 1; transform: translateX(375px); } 75%,100% { opacity: 0; transform: translateX(0); } }
+    @keyframes m3 { 0%,75% { opacity: 0; transform: translateX(0); } 75.1% { opacity: 1; animation-timing-function: steps(32,end); } 85% { transform: translateX(461px); } 99.9% { opacity: 1; transform: translateX(461px); } 100% { opacity: 0; transform: translateX(0); } }
+
+    @media (prefers-reduced-motion: reduce) { .w0 { animation: none; width: 288px; } .k0,.k1,.k2,.k3 { animation: none; opacity: 0; } }
+  </style>
+
+  <rect x="3" y="3" width="794" height="84" rx="12" fill="#0B0614" stroke="#00F0FF" stroke-width="3" class="bd" filter="url(#g)"/>
+  <text x="24" y="56" class="t" fill="#FF2E97" filter="url(#g)">&gt;_</text>
+
+  <g clip-path="url(#c0)"><text x="64" y="56" class="t" fill="#00F0FF" filter="url(#g)">Full-stack developer</text></g>
+  <g clip-path="url(#c1)"><text x="64" y="56" class="t" fill="#C77DFF" filter="url(#g)">Open-source tinkerer</text></g>
+  <g clip-path="url(#c2)"><text x="64" y="56" class="t" fill="#FF2E97" filter="url(#g)">Anime &amp; retro-game enjoyer</text></g>
+  <g clip-path="url(#c3)"><text x="64" y="56" class="t" fill="#FFE45E" filter="url(#g)">Always learning, always shipping</text></g>
+
+  <g class="blink"><g>
+    <rect class="k0" x="64" y="34" width="12" height="26" fill="#00F0FF" filter="url(#g)"/>
+    <rect class="k1" x="64" y="34" width="12" height="26" fill="#C77DFF" filter="url(#g)"/>
+    <rect class="k2" x="64" y="34" width="12" height="26" fill="#FF2E97" filter="url(#g)"/>
+    <rect class="k3" x="64" y="34" width="12" height="26" fill="#FFE45E" filter="url(#g)"/>
+  </g></g>
+</svg>

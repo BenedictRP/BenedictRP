@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-label="Neon synthwave banner">
+  <title>Your Name — Neon Banner</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B0614"/>
+      <stop offset="0.55" stop-color="#2A0F4D"/>
+      <stop offset="1" stop-color="#5B1A6E"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE45E"/>
+      <stop offset="0.5" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#FF2E97"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00F0FF"/>
+      <stop offset="0.5" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FF2E97"/>
+    </linearGradient>
+    <clipPath id="sunclip"><rect x="0" y="0" width="1000" height="210"/></clipPath>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <!-- Sprites (1 unit = 1 pixel) -->
+    <g id="neko" shape-rendering="crispEdges">
+      <path fill="#C77DFF" d="M1 0h1v1h-1zM10 0h1v1h-1zM1 1h1v1h-1zM10 1h1v1h-1zM1 2h10v1h-10zM0 3h12v1h-12zM0 4h2v1h-2zM4 4h4v1h-4zM10 4h2v1h-2zM0 5h2v1h-2zM4 5h4v1h-4zM10 5h2v1h-2zM0 6h5v1h-5zM7 6h5v1h-5zM0 7h12v1h-12zM1 8h10v1h-10zM2 9h8v1h-8z"/>
+      <path fill="#FF2E97" d="M2 1h1v1h-1zM9 1h1v1h-1zM5 6h2v1h-2z"/>
+      <path fill="#00F0FF" d="M2 4h2v2h-2zM8 4h2v2h-2z"/>
+    </g>
+    <g id="ship" shape-rendering="crispEdges">
+      <path fill="#00F0FF" d="M5 0h1v1h-1zM4 1h3v1h-3zM3 2h2v1h-2zM6 2h2v1h-2zM2 3h7v1h-7zM1 4h9v1h-9zM0 5h2v1h-2zM3 5h5v1h-5zM9 5h2v1h-2zM0 6h1v1h-1zM3 6h2v1h-2zM6 6h2v1h-2zM10 6h1v1h-1z"/>
+      <path fill="#FFE45E" d="M5 2h1v1h-1z"/>
+    </g>
+    <path id="petal" fill="#FFB3D9" shape-rendering="crispEdges" d="M1 0h1v1h-1zM0 1h3v1h-3zM1 2h1v1h-1z"/>
+    <path id="star" fill="#FFFFFF" shape-rendering="crispEdges" d="M1 0h1v1h-1zM0 1h3v1h-3zM1 2h1v1h-1z"/>
+  </defs>
+
+  <style>
+    .flick { animation: flick 4.5s infinite; }
+    @keyframes flick {
+      0%,18%,22%,62%,66%,100% { opacity: 1; }
+      20%,64% { opacity: .25; }
+      21%,65% { opacity: .9; }
+    }
+    .pulse { animation: pulse 3s ease-in-out infinite; transform-origin: 500px 210px; }
+    @keyframes pulse { 0%,100% { opacity: .9; } 50% { opacity: 1; } }
+    .twinkle { animation: tw 2.4s ease-in-out infinite; }
+    @keyframes tw { 0%,100% { opacity: .15; } 50% { opacity: 1; } }
+    .grid-scroll { animation: grid 1.6s linear infinite; }
+    @keyframes grid { from { transform: translateY(0); } to { transform: translateY(18px); } }
+    .bob { animation: bob 3s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .fly1 { animation: fly1 14s linear infinite; }
+    @keyframes fly1 { from { transform: translate(-60px, 70px); } to { transform: translate(1060px, 40px); } }
+    .fly2 { animation: fly2 22s linear infinite; }
+    @keyframes fly2 { from { transform: translate(1060px, 150px); } to { transform: translate(-60px, 120px); } }
+    .fall { animation: fall 9s linear infinite; }
+    @keyframes fall { from { transform: translate(var(--x), -10px) rotate(0deg); } to { transform: translate(calc(var(--x) - 120px), 310px) rotate(360deg); } }
+    .flame { animation: fl .25s steps(1) infinite; }
+    @keyframes fl { 0% { opacity: 1; } 50% { opacity: 0; } }
+    .shoot { animation: shoot 6s linear infinite; opacity: 0; }
+    @keyframes shoot { 0% { transform: translate(0,0); opacity: 0; } 4% { opacity: 1; } 14% { transform: translate(-260px,130px); opacity: 0; } 100% { opacity: 0; } }
+    .borderglow { animation: bg 3s ease-in-out infinite; }
+    @keyframes bg { 0%,100% { stroke: #00F0FF; } 50% { stroke: #FF2E97; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <!-- sky -->
+  <rect width="1000" height="300" fill="url(#sky)"/>
+
+  <!-- stars -->
+  <g>
+    <use href="#star" x="60" y="30" class="twinkle"/>
+    <use href="#star" x="180" y="70" class="twinkle" style="animation-delay:.6s"/>
+    <use href="#star" x="320" y="25" class="twinkle" style="animation-delay:1.2s"/>
+    <use href="#star" x="470" y="55" class="twinkle" style="animation-delay:.3s"/>
+    <use href="#star" x="640" y="30" class="twinkle" style="animation-delay:1.8s"/>
+    <use href="#star" x="790" y="75" class="twinkle" style="animation-delay:.9s"/>
+    <use href="#star" x="900" y="35" class="twinkle" style="animation-delay:1.5s"/>
+    <use href="#star" x="950" y="110" class="twinkle" style="animation-delay:2.1s"/>
+    <use href="#star" x="25" y="120" class="twinkle" style="animation-delay:.2s"/>
+  </g>
+
+  <!-- shooting star -->
+  <g class="shoot"><g transform="translate(880,20)">
+    <line x1="0" y1="0" x2="50" y2="-25" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+    <circle r="3" fill="#FFFFFF"/>
+  </g></g>
+
+  <!-- sun with scanline cutouts -->
+  <g clip-path="url(#sunclip)" class="pulse">
+    <circle cx="500" cy="210" r="120" fill="url(#sun)" filter="url(#softglow)" opacity=".5"/>
+    <circle cx="500" cy="210" r="110" fill="url(#sun)"/>
+    <g fill="#2A0F4D">
+      <rect x="380" y="195" width="240" height="3"/>
+      <rect x="380" y="208" width="240" height="5"/>
+      <rect x="380" y="224" width="240" height="7"/>
+      <rect x="380" y="242" width="240" height="9"/>
+    </g>
+  </g>
+
+  <!-- horizon floor -->
+  <rect y="210" width="1000" height="90" fill="#12051F"/>
+  <line x1="0" y1="210" x2="1000" y2="210" stroke="#FF2E97" stroke-width="2" filter="url(#glow)"/>
+
+  <!-- perspective grid -->
+  <g stroke="#FF2E97" stroke-width="1" opacity=".75">
+    <g class="grid-scroll">
+      <line x1="0" y1="228" x2="1000" y2="228"/>
+      <line x1="0" y1="246" x2="1000" y2="246"/>
+      <line x1="0" y1="264" x2="1000" y2="264"/>
+      <line x1="0" y1="282" x2="1000" y2="282"/>
+      <line x1="0" y1="300" x2="1000" y2="300"/>
+    </g>
+    <line x1="500" y1="210" x2="500" y2="300"/>
+    <line x1="500" y1="210" x2="350" y2="300"/>
+    <line x1="500" y1="210" x2="200" y2="300"/>
+    <line x1="500" y1="210" x2="50" y2="300"/>
+    <line x1="500" y1="210" x2="-100" y2="300"/>
+    <line x1="500" y1="210" x2="650" y2="300"/>
+    <line x1="500" y1="210" x2="800" y2="300"/>
+    <line x1="500" y1="210" x2="950" y2="300"/>
+    <line x1="500" y1="210" x2="1100" y2="300"/>
+  </g>
+  <rect y="210" width="1000" height="90" fill="url(#sky)" opacity=".0"/>
+
+  <!-- NEON SIGN -->
+  <g>
+    <rect x="270" y="62" width="460" height="92" rx="14" fill="#0B0614" fill-opacity=".72" stroke="#00F0FF" stroke-width="3" class="borderglow" filter="url(#glow)"/>
+    <text x="500" y="118" text-anchor="middle" font-family="'Courier New', ui-monospace, monospace" font-size="52" font-weight="700" letter-spacing="8" fill="url(#title)" filter="url(#glow)" class="flick">YOUR_NAME</text>
+    <text x="500" y="142" text-anchor="middle" font-family="'Courier New', ui-monospace, monospace" font-size="15" letter-spacing="6" fill="#FFE45E" filter="url(#glow)">// CODE · ANIME · COFFEE //</text>
+  </g>
+
+  <!-- floating neko (bobbing) -->
+  <g transform="translate(90,70)"><g class="bob"><use href="#neko" transform="scale(5)"/></g></g>
+  <g transform="translate(850,100)"><g class="bob" style="animation-delay:1.2s"><use href="#neko" transform="scale(4)"/></g></g>
+
+  <!-- flying ships -->
+  <g class="fly1"><use href="#ship" transform="scale(3)"/>
+    <path class="flame" fill="#FF8A3D" shape-rendering="crispEdges" d="M12 21h3v3h-3zM18 21h3v3h-3z"/></g>
+  <g class="fly2"><g transform="translate(33,0) scale(-1,1)"><use href="#ship" transform="scale(3)"/>
+    <path class="flame" fill="#FF8A3D" shape-rendering="crispEdges" d="M12 21h3v3h-3zM18 21h3v3h-3z"/></g></g>
+
+  <!-- falling sakura petals -->
+  <g>
+    <g class="fall" style="--x:120px;animation-delay:0s"><use href="#petal" transform="scale(3)"/></g>
+    <g class="fall" style="--x:330px;animation-delay:2.5s"><use href="#petal" transform="scale(2)"/></g>
+    <g class="fall" style="--x:560px;animation-delay:5s"><use href="#petal" transform="scale(3)"/></g>
+    <g class="fall" style="--x:760px;animation-delay:1.2s"><use href="#petal" transform="scale(2)"/></g>
+    <g class="fall" style="--x:940px;animation-delay:6.4s"><use href="#petal" transform="scale(3)"/></g>
+  </g>
+
+  <!-- scanlines + vignette for CRT feel -->
+  <g opacity=".12" pointer-events="none">
+    <path d="M0 0h1000M0 4h1000M0 8h1000M0 12h1000M0 16h1000M0 20h1000M0 24h1000M0 28h1000M0 32h1000M0 36h1000M0 40h1000M0 44h1000M0 48h1000M0 52h1000M0 56h1000M0 60h1000M0 64h1000M0 68h1000M0 72h1000M0 76h1000M0 80h1000M0 84h1000M0 88h1000M0 92h1000M0 96h1000M0 100h1000M0 104h1000M0 108h1000M0 112h1000M0 116h1000M0 120h1000M0 124h1000M0 128h1000M0 132h1000M0 136h1000M0 140h1000M0 144h1000M0 148h1000M0 152h1000M0 156h1000M0 160h1000M0 164h1000M0 168h1000M0 172h1000M0 176h1000M0 180h1000M0 184h1000M0 188h1000M0 192h1000M0 196h1000M0 200h1000M0 204h1000M0 208h1000M0 212h1000M0 216h1000M0 220h1000M0 224h1000M0 228h1000M0 232h1000M0 236h1000M0 240h1000M0 244h1000M0 248h1000M0 252h1000M0 256h1000M0 260h1000M0 264h1000M0 268h1000M0 272h1000M0 276h1000M0 280h1000M0 284h1000M0 288h1000M0 292h1000M0 296h1000" stroke="#000" stroke-width="2"/>
+  </g>
+  <rect x="1.5" y="1.5" width="997" height="297" rx="6" fill="none" stroke="#9D4EDD" stroke-width="3" class="borderglow"/>
+</svg>
