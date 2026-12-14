@@ -130,7 +130,7 @@
   <!-- NEON SIGN -->
   <g>
     <rect x="270" y="62" width="460" height="92" rx="14" fill="#0B0614" fill-opacity=".72" stroke="#00F0FF" stroke-width="3" class="borderglow" filter="url(#glow)"/>
-    <text x="500" y="118" text-anchor="middle" font-family="'Courier New', ui-monospace, monospace" font-size="52" font-weight="700" letter-spacing="8" fill="url(#title)" filter="url(#glow)" class="flick">YOUR_NAME</text>
+    <text x="500" y="118" text-anchor="middle" font-family="'Courier New', ui-monospace, monospace" font-size="52" font-weight="700" letter-spacing="8" fill="url(#title)" filter="url(#glow)" class="flick">BENEDICT</text>
     <text x="500" y="142" text-anchor="middle" font-family="'Courier New', ui-monospace, monospace" font-size="15" letter-spacing="6" fill="#FFE45E" filter="url(#glow)">// CODE · ANIME · COFFEE //</text>
   </g>
 
